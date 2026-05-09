@@ -59,6 +59,8 @@ A full-stack Avengers-themed card marketplace where users can browse, collect, a
 
 ## 📂 Project Structure
 
+```bash 
+
 civil-card/
 │
 ├── backend/
@@ -76,26 +78,29 @@ civil-card/
 │
 └── README.md
 
+``` 
+
 ---
 
 ## ⚙️ Environment Variables
 
 Create a `.env` file in backend:
 
-MONGO_URI=mongodb://127.0.0.1:27017/civil-card
-JWT_SECRET=civil_card_super_secret_key
-PORT=5000
+- MONGO_URI=mongodb://127.0.0.1:27017/civil-card
+- JWT_SECRET=civil_card_super_secret_key
+- PORT=5000
 
 ---
 
-#### 🧪 How to Run Locally
+## 🧪 How to Run Locally
 
 ### 🔧 Backend
 
+``` bash
 cd backend
 npm install
 npm run dev
-
+```
 
 ### 🌐 Frontend
 
@@ -120,7 +125,6 @@ Open `index.html` in browser
 
 ### 📦 Orders Page
 ![Orders](./image/Order.png)
-
 
 ---
 
