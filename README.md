@@ -86,9 +86,11 @@ civil-card/
 
 Create a `.env` file in backend:
 
+``` bash 
 - MONGO_URI=mongodb://127.0.0.1:27017/civil-card
 - JWT_SECRET=civil_card_super_secret_key
 - PORT=5000
+```
 
 ---
 
