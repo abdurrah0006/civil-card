@@ -68,4 +68,4 @@ function start() {
 }
 
 if (require.main === module) start();
-module.exports = { createApp };
+module.exports = { createApp, start };

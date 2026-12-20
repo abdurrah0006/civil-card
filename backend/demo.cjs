@@ -21,7 +21,7 @@ async function launch() {
     console.log('Temporary demo database ready. Demo records expire on restart.')
 
   }
-  await import('./server.js')
+  require('./server.js').start()
 }
 launch().catch(error => {
   console.error('Demo startup failed:', error.name, error.code || 'Check database configuration')
