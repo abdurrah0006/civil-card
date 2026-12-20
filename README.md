@@ -1,30 +1,67 @@
-
 # CivilCard
 
-CivilCard is a superhero trading card store and interactive display for seventeen serialized issues.
+CivilCard is a trading card storefront with a 17-card catalogue, an interactive viewer and a checkout demo.
 
-## Run the store
+Originally developed as part of my CodeAlpha internship.
 
-Use Node.js 22.13 or later.
+[Live site](https://abdurrah0006.github.io/civil-card/) · [Render API health](https://civil-card-api.onrender.com/api/health) · [Case study](https://abdurrah0006.github.io/#/projects/civil-card)
+
+![CivilCard preview](screenshots/cover.webp)
+
+## What it does
+
+The catalogue filters the collection and opens each card in a 3D display. The cart shows quantities and a server-calculated quote before an order is placed.
+
+- Interactive card viewer
+- Search and filtering
+- Finish selection
+- Cart quantities
+- Order history
+
+## Technology
+
+`JavaScript` · `Three.js` · `GSAP` · `Node.js` · `Express` · `SQLite` · `MongoDB` · `JWT`
+
+The browser reads the catalogue through JavaScript modules. Express handles sessions and order validation. SQLite supports offline development and MongoDB supports hosted order transactions.
+
+## Run locally
+
+From the repository root, serve the site with Python 3.
 
 ```sh
-cd backend
-npm ci
+python -m http.server 5500 --directory "frontend"
+```
+
+Open [localhost:5500](http://localhost:5500/) in a browser.
+
+## API setup
+
+In a separate terminal, install the server with Node.js 24 and create a local configuration file.
+
+```sh
+cd "backend"
+npm ci --legacy-peer-deps
+cp .env.example .env
+# Configure the values before starting the API
 npm start
 ```
 
-Open `http://localhost:5000`. Express serves the eight pages, the artwork, and the API from the same origin. The frontend uses native JavaScript modules and loads Google Fonts, Three.js, and GSAP from CDNs.
+Leave MONGO_URI empty for a local SQLite store or use a MongoDB replica set for transactional stock updates. Never publish the .data folder. The local frontend expects the API on port 5000.
 
-To preview with VS Code Live Server, open the repository root on port 5500 and visit `http://127.0.0.1:5500/frontend/index.html`. The preview reads the bundled catalog even when Express is off. Run Express on port 5000 to use sign-in, dispatch signup, and checkout from the preview. Checkout uses the server's current price and inventory.
+## Hosting
 
-The default SQLite database in `backend/.data` saves collectors, reserved stock, orders, and dispatch subscribers. Set `CIVILCARD_DB` to use a different database file, or `PORT` to change the listener.
+GitHub Actions builds the frontend with the public `API_ORIGIN` repository variable set to [https://civil-card-api.onrender.com](https://civil-card-api.onrender.com/api/health). Render serves the API from `backend`. The allowed Pages origin is `https://abdurrah0006.github.io`. Server credentials belong in Render environment settings.
 
-## Use MongoDB
+Render’s free service sleeps after 15 minutes without traffic. Allow about a minute for the first request. The frontend shows a connection message with a retry option.
 
-Set `MONGO_URI` and a stable `JWT_SECRET` in `backend/.env`. Use a replica set or sharded cluster so checkout can reserve stock and record the order in the same transaction. Existing MongoDB collector accounts and order history remain accessible. Product documents from the earlier catalog are resolved by artwork so old product links and order lines can use the new copy. The bundled archive stays browsable while MongoDB reconnects.
+The hosted portfolio demo uses a temporary MongoDB instance. Use fictional data only. Records and local uploads can disappear when the service sleeps, restarts or redeploys. For persistent records configure MONGO_URI and a unique JWT_SECRET, use npm start and provide external storage for uploads. The render.yaml blueprint describes this persistent-database option.
 
-## Checkout and dispatch
+## Implementation notes
 
-The store records orders in a queued state. `CIVILCARD10` applies a 10% discount. Insured US delivery costs $9 or is included when the discounted subtotal reaches $150. Insured international delivery costs $22. Customers can choose the included Archive finish or add the $12 Prism seal. Both finishes draw from the same issue stock.
+Archive and Prism draw on the same inventory. Counting them separately would allow a shopper to reserve more copies than exist.
 
-Checkout records orders without charging a payment method. The dispatch form stores subscriptions for future releases.
+I learned to compute totals and check stock together on the server, including when a shopper retries checkout.
+
+## Deployment
+
+The Pages workflow publishes from `main`. [View the workflow](.github/workflows/pages.yml).
