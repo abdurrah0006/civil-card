@@ -1,58 +1,59 @@
-const express = require("express");
-const bcrypt = require("bcryptjs");
-const User = require("../models/User");
 
-const router = express.Router();
+const { Router } = require('express');
+const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
+const { HttpError, send } = require('../http');
 
-// REGISTER
-router.post("/register", async (req, res) => {
-  try {
-    const { name, email, password } = req.body;
+const router = Router();
+const emailAddress = value => typeof value === 'string' ? value.trim().toLowerCase() : '';
+const validEmail = email => email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+const validPassword = value => typeof value === 'string' && value.length > 0 && Buffer.byteLength(value) <= 72;
+const unusedHash = bcrypt.hashSync('civilcard-invalid-account', 12);
 
-    const hashedPassword = await bcrypt.hash(password, 10);
+function session(req, user) {
+  const token = jwt.sign({ id: user.id }, req.app.locals.jwtSecret, { algorithm: 'HS256', expiresIn: '12h' });
+  return { token, userId: user.id, name: user.name };
+}
 
-    const user = new User({
-      name,
-      email,
-      password: hashedPassword
-    });
-
-    await user.save();
-
-    res.json({ message: "User registered" });
-  } catch (err) {
-    res.status(500).json(err);
+const attempts = new Map();
+router.use((req, res, next) => {
+  const now = Date.now();
+  for (const [ip, entry] of attempts) {
+    if (entry.until <= now) attempts.delete(ip);
   }
+  const entry = attempts.get(req.ip) ?? { until: now + 60_000, count: 0 };
+  if (++entry.count > 12) throw new HttpError(429, 'Too many clearance requests. Try again in one minute.');
+  attempts.set(req.ip, entry);
+  next();
 });
 
-const jwt = require("jsonwebtoken");
-
-// LOGIN
-router.post("/login", async (req, res) => {
-  try {
-    const { email, password } = req.body;
-    const user = await User.findOne({ email });
-
-    if (!user) {
-      return res.status(400).json({ message: "User not found" });
-    }
-
-    const isMatch = await bcrypt.compare(password, user.password);
-    if (!isMatch) {
-      return res.status(400).json({ message: "Wrong password" });
-    }
-
-    const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET);
-
-    res.json({
-      token,
-      userId: user._id,
-      name: user.name
-    });
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: "Server error" });
+router.post('/register', async (req, res) => {
+  const { name: rawName, email: rawEmail, password } = req.body ?? {};
+  const name = typeof rawName === 'string' ? rawName.trim() : '';
+  const email = emailAddress(rawEmail);
+  if (!name || name.length > 70 || !validEmail(email) || !validPassword(password) || password.length < 8) {
+    throw new HttpError(400, 'Enter a display name, valid email, and a password of at least eight characters and at most 72 bytes.');
   }
+  const store = req.app.locals.store;
+  const user = await store.createUser({ name, email, password: await bcrypt.hash(password, 12) });
+  send(res, session(req, user), 'Collector clearance issued.', 201);
+});
+
+router.post('/login', async (req, res) => {
+  const { email: rawEmail, password } = req.body ?? {};
+  const email = emailAddress(rawEmail);
+  if (!validEmail(email) || !validPassword(password)) throw new HttpError(400, 'Enter your email and password.');
+  const user = await req.app.locals.store.findUser(email);
+  const matches = await bcrypt.compare(password, user?.password ?? unusedHash);
+  if (!user || !matches) throw new HttpError(401, 'The email or password did not match.');
+  send(res, session(req, user), 'Vault access granted.');
+});
+
+router.post('/dispatch', async (req, res) => {
+  const email = emailAddress(req.body?.email);
+  if (!validEmail(email)) throw new HttpError(400, 'Enter a valid email for the dispatch list.');
+  await req.app.locals.store.subscribe(email);
+  send(res, null, 'You’re on the collector dispatch list.', 201);
 });
 
 module.exports = router;

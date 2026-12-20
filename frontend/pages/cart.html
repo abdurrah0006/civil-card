@@ -1,68 +1,54 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="../image/CC.Logo.png">
-    <title>My Cart - Civil Card Collection</title>
-    <link rel="stylesheet" href="../css/ani.css">
-    <link rel="stylesheet" href="../css/global-styles.css">
-    <link rel="stylesheet" href="../css/cart.css">
+  <script src="../demo-api.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111110">
+  <meta name="description" content="CivilCard is an archive of serialized superhero collector slabs.">
+  <title>CivilCard | Collector Vault</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/core.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <script type="module" src="../js/cart.js"></script>
 </head>
-<body>
-
-    <!-- ===== HEADER ===== -->
-    <nav class="navbar">
-        <div class="nav-left">cc<span>.</span></div>
-        <div class="nav-center">
-            <a href="../index.html">HOME</a>
-            <a href="collections.html">COLLECTIONS</a>
-            <a href="about.html">ABOUT</a>
-        </div>
-        <div class="nav-right">
-            <a href="cart.html">CART</a>
-            <a href="orders.html">ORDER</a>
-            
-            <span class="authSection" id="authSection">
-                <a href="login.html" id="loginBtn" >LOGIN</a>
-                <span class="divider">/</span>
-                <a href="register.html" id="registerBtn" >REGISTER</a>
-            </span>
-
-            <span id="userSection" style="display:none;">
-                <a onclick="logout()">LOGOUT</a>
-                <a id="username"></a>
-            </span>
-        </div>
-    </nav>
-
-    <!---- ===== CARD AND SUMMARY BOX ===== -->
-    <main class="cart-container">
-        <header class="cart-header">
-            <p>INVENTORY.</p>
-            <h1>MY <span class="highlight">CART</span></h1>
-        </header>
-
-        <div class="divider-line"></div>
-
-        <div class="cart-layout">
-            <section class="cart-items"> 
-                <div id="cart"></div> 
-            </section>
-
-            <aside class="summary-card"></aside>
-        </div>
-    </main>
-
-    <!------ ===== FOOTER ===== -->
-    <footer class="footer">
-        <div>CIVIL CARD COLLECTION.</div>
-        <div>COPYRIGHT NOT REAL AVENGERS.</div>
-        <div>E-COMMERCE INTERNSHIP PROJECT.</div>
-    </footer>
-
-    <script src="../js/cart.js"></script>
-    <script src="../js/main.js"></script>
-
+<body data-chamber="cart">
+  <a class="jump-content" href="#primary">Skip to content</a>
+  <header id="masthead" class="masthead"></header>
+  <main id="primary">
+    <header class="chamber-heading wrap">
+    <p class="kicker"><span></span>Collector vault</p>
+    <h1>Your vault.</h1>
+    <p>Review your slab selection and calculate insured delivery.</p>
+  </header>
+    <section class="wrap vault-layout">
+      <div><div class="line-heading"><h2>Selected slabs</h2><p class="mono" data-vault-count></p></div><div data-lines aria-live="polite"></div></div>
+      <aside class="shipment" data-shipment hidden>
+        <form id="execution">
+          <h2>Delivery &amp; totals</h2>
+          <div class="code-field"><label>Dispatch code<input name="promoCode" maxlength="40" placeholder="Optional"></label><button type="button" class="action action-quiet" data-promo>Apply</button></div>
+          <p class="form-note" data-promo-feedback role="status"></p>
+          <label>Destination country<input name="country" autocomplete="shipping country-name" value="United States" maxlength="90" required></label>
+          <p class="shipping-note">Insured US shipping is included from $150 after discounts. International delivery is $22.</p>
+          <dl class="quote-table" data-quote aria-live="polite"></dl>
+          <fieldset class="address-fields" data-address><legend>Delivery address</legend>
+            <label>Recipient<input name="recipient" autocomplete="shipping name" required maxlength="90"></label>
+            <label>Street address<input name="street" autocomplete="shipping street-address" required maxlength="150"></label>
+            <div><label>City / region<input name="city" autocomplete="shipping address-level2" required maxlength="90"></label><label>Postal code<input name="postalCode" autocomplete="shipping postal-code" maxlength="24"></label></div>
+          </fieldset>
+          <p class="form-note" data-checkout-feedback role="status"></p>
+          <button class="action action-primary" type="submit" disabled data-submit>Place order <span data-icon="arrow" aria-hidden="true"></span></button>
+          <a class="action action-primary" data-signin href="./login.html?next=cart" hidden>Sign in to order <span data-icon="lock" aria-hidden="true"></span></a>
+        </form>
+      </aside>
+    </section>
+  </main>
+  <footer id="colophon" class="colophon"></footer>
+  <div id="signal" class="signal" role="status" aria-atomic="true"></div>
 </body>
 </html>

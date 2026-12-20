@@ -1,164 +1,30 @@
-# 🦸 Civil Card – Avengers eCommerce Website
 
-A full-stack Avengers-themed card marketplace where users can browse, collect, and order their favorite hero cards.
+# CivilCard
 
----
+CivilCard is a superhero trading card store and interactive display for seventeen serialized issues.
 
-## ✨ Features
+## Run the store
 
-### 👤 Authentication
-- User Registration & Login
-- JWT-based authentication
-- Protected routes
+Use Node.js 22.13 or later.
 
-### 🛍️ Products
-- View all cards
-- Product details page
-- Category filtering (Stark, Captain, Revengers)
-- Search functionality
-
-### 🛒 Cart System
-- Add to cart
-- Update quantity
-- Remove items
-- Persistent cart (localStorage)
-
-### 📦 Orders
-- Place order (protected)
-- View order history
-- Order details page
-- Shows date & time
-
-### 🎨 UI Features
-- Hero carousel
-- Shop by team 
-- Featured products
-- Product badges 
-
----
-
-## 🛠️ Tech Stack
-
-### Frontend
-- HTML
-- CSS
-- JavaScript (Vanilla)
-
-### Backend
-- Node.js
-- Express.js
-
-### Database
-- MongoDB
-
-### Deployment
-- Frontend: Netlify / Vercel
-- Backend: Render
-
----
-
-## 📂 Project Structure
-
-```bash 
-
-civil-card/
-│
-├── backend/
-│ ├── defaults/
-│ ├── middleware/
-│ ├── models/
-│ ├── routes/
-│ └── server.js
-│
-├── frontend/
-│ ├── js/
-│ ├── css/
-│ ├── pages/
-│ └──index.html
-│
-└── README.md
-
-``` 
-
----
-
-## ⚙️ Environment Variables
-
-Create a `.env` file in backend:
-
-``` bash 
-- MONGO_URI=mongodb://127.0.0.1:27017/civil-card
-- JWT_SECRET=civil_card_super_secret_key
-- PORT=5000
-```
-
----
-
-## 🧪 How to Run Locally
-
-### 🔧 Backend
-
-``` bash
+```sh
 cd backend
-npm install
-npm run dev
+npm ci
+npm start
 ```
 
-### 🌐 Frontend
+Open `http://localhost:5000`. Express serves the eight pages, the artwork, and the API from the same origin. The frontend uses native JavaScript modules and loads Google Fonts, Three.js, and GSAP from CDNs.
 
-Open `index.html` in browser  
-(or use Live Server)
+To preview with VS Code Live Server, open the repository root on port 5500 and visit `http://127.0.0.1:5500/frontend/index.html`. The preview reads the bundled catalog even when Express is off. Run Express on port 5000 to use sign-in, dispatch signup, and checkout from the preview. Checkout uses the server's current price and inventory.
 
----
+The default SQLite database in `backend/.data` saves collectors, reserved stock, orders, and dispatch subscribers. Set `CIVILCARD_DB` to use a different database file, or `PORT` to change the listener.
 
-## 📸 Screenshots
+## Use MongoDB
 
-### 🏠 Home Page
-![Home](./image/Home.png)
+Set `MONGO_URI` and a stable `JWT_SECRET` in `backend/.env`. Use a replica set or sharded cluster so checkout can reserve stock and record the order in the same transaction. Existing MongoDB collector accounts and order history remain accessible. Product documents from the earlier catalog are resolved by artwork so old product links and order lines can use the new copy. The bundled archive stays browsable while MongoDB reconnects.
 
-### 🃏 Authentication Page
-![Authentication](./image/Authentication.png)
+## Checkout and dispatch
 
-### 🃏 Collections Page
-![Collections](./image/Collections.png)
+The store records orders in a queued state. `CIVILCARD10` applies a 10% discount. Insured US delivery costs $9 or is included when the discounted subtotal reaches $150. Insured international delivery costs $22. Customers can choose the included Archive finish or add the $12 Prism seal. Both finishes draw from the same issue stock.
 
-### 🛒 Cart Page
-![Cart](./image/Cart.png)
-
-### 📦 Orders Page
-![Orders](./image/Order.png)
-
----
-
-## 🔮 Future Improvements
-
-- Payment integration (Stripe)
-- Admin dashboard
-- Product reviews & ratings
-- Image upload (Cloudinary)
-- Order status tracking
-- Responsive grid layout
-
----
-
-## 🧠 What I Learned
-
-- Full-stack development
-- JWT authentication
-- REST APIs
-- Deployment (Render + Netlify)
-- Debugging real-world issues
-
----
-
-## 📬 Contact
-
-If you like this project or want to collaborate:
-
-- GitHub: https://github.com/github.com/abdurrah2511
-
----
-
-## ⭐ Give a Star
-
-If you found this helpful, please give this repo a ⭐
+Checkout records orders without charging a payment method. The dispatch form stores subscriptions for future releases.

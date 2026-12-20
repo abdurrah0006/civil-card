@@ -1,0 +1,23 @@
+
+:root {
+  color-scheme: dark;
+  --charcoal: #111110;
+  --slate: #1a1918;
+  --well: #151413;
+  --brushed: #242220;
+  --line: rgba(243, 239, 234, 0.12);
+  --ink: #f3efea;
+  --pewter: #8e8b84;
+  --champagne: #c8a96e;
+  --champagne-light: #dfc79c;
+  --lacquer: #b8332a;
+  --cobalt: #2e5a88;
+  --error-ink: #dfa093;
+  --reading: "Plus Jakarta Sans", sans-serif;
+  --display: "Space Grotesk", system-ui, sans-serif;
+  --code: "JetBrains Mono", monospace;
+  --gutter: clamp(20px, 5.35vw, 84px);
+  --rail: 1440px;
+  --nav-size: 73px;
+  --ease: cubic-bezier(.2,.7,.24,1);
+}

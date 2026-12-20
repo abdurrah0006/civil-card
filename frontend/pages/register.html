@@ -1,91 +1,49 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="../image/CC.Logo.png">
-    <title>Register - Secure Your Legacy</title>
-    <link rel="stylesheet" href="../css/global-styles.css">
-    <link rel="stylesheet" href="../css/auth.css">
-    <link rel="stylesheet" href="../css/ani.css">
+  <script src="../demo-api.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111110">
+  <meta name="description" content="CivilCard is an archive of serialized superhero collector slabs.">
+  <title>CivilCard | Collector Registration</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/core.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <script type="module" src="../js/auth.js"></script>
 </head>
-<body>
-
-    
-<!-- ===== HEADER ===== -->
-    <nav class="navbar">
-        <div class="nav-left">cc<span>.</span></div>
-        <div class="nav-center">
-            <a href="../index.html">HOME</a>
-            <a href="collections.html">COLLECTIONS</a>
-            <a href="about.html">ABOUT</a>
-        </div>
-        <div class="nav-right">
-            <a href="cart.html">CART</a>
-            <a href="orders.html">ORDER</a>
-            
-            <span class="authSection" id="authSection">
-                <a href="login.html" id="loginBtn" >LOGIN</a>
-                <span class="divider">/</span>
-                <a href="register.html" id="registerBtn" >REGISTER</a>
-            </span>
-
-            <span id="userSection" style="display:none;">
-                <a onclick="logout()">LOGOUT</a>
-                <a id="username"></a>
-            </span>
-        </div>
-    </nav>
-
-    
-<!-- ===== MAIN REGISTER ===== -->
-    <main class="auth-container">
-        <div class="auth-hero">
-            <h1><span class="highlight">SECURE</span><br>YOUR<br>LEGACY.</h1>
-            <p>Join the ultimate hub for AVENGERS collection. Get you card by mail and get exclusive mythical rank cards drops. Manage you faction inventory in one secure terminal</p>
-        </div>
-
-        <div class="auth-card register-card">
-            <div class="auth-tabs">
-                <a href="./login.html" class="tab">LOGIN </a>
-                <span class="tab active">REGISTER</span>
-            </div>
-
-            <div class="tab-divider"></div>
-
-            <form class="auth-form">
-                <div class="input-group">
-                    <label> NAME</label>
-                    <input type="text" id="name" placeholder="">
-                </div>
-
-                <div class="input-group">
-                    <label>EMAIL ADDRESS</label>
-                    <input type="email" id="email" placeholder="">
-                </div>
-
-                <div class="input-group">
-                    <label>PASSWORD</label>
-                    <input type="password" id="password" placeholder="">
-                </div>
-
-                <button type="submit" onclick="register(event)" class="auth-btn">REGISTER</button>
-        
-                <a href="./login.html" class="auth-link">ALREADY HAVE AN ACCOUNT? LOGIN</a>
-            </form>
-        </div>
-    </main>
-
-    
-<!-- ===== FOOTER ===== -->
-    <footer class="footer">
-        <div>CIVIL CARD COLLECTION.</div>
-        <div>COPYRIGHT NOT REAL AVENGERS.</div>
-        <div>E-COMMERCE INTERNSHIP PROJECT.</div>
-    </footer>
-
-    <script src="../js/register.js"></script>
-    <script src="../js/main.js"></script>
-
+<body data-chamber="register">
+  <a class="jump-content" href="#primary">Skip to content</a>
+  <header id="masthead" class="masthead"></header>
+  <main id="primary" class="auth-layout wrap">
+    <section class="clearance-visual" aria-label="Vault clearance preview">
+      <div class="clearance-caption"><span class="mono">IDENTITY CHANNEL</span><span class="flag"><i></i> COLLECTOR REGISTRATION</span></div>
+      <div class="clearance-stage" data-auth-stage>
+        <div class="orbital" aria-hidden="true"></div>
+        <div class="emblem-stand" data-stage-fallback aria-hidden="true"></div>
+      </div>
+      <p class="mono clearance-index">CivilCard / COLLECTOR ACCESS</p>
+    </section>
+    <section class="clearance-form">
+      <p class="kicker"><span></span>Vault clearance</p>
+      <h1>Open your vault.</h1>
+      <p>Create a collector account to acquire slabs and keep a record of your orders.</p>
+      <form id="clearance" data-mode="register">
+        <label>Display name<input name="name" autocomplete="name" required maxlength="70" placeholder="Your name"></label>
+        <label>Email address<input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="collector@example.com"></label>
+        <label>Password<span class="password-field"><input type="password" id="clearance-password" name="password" required minlength="8" maxlength="72" autocomplete="new-password" placeholder="At least 8 characters"><button type="button" class="icon-control" data-password aria-label="Show password" aria-pressed="false"></button></span></label>
+        <p class="form-note" data-feedback role="status"></p>
+        <button class="action action-primary" type="submit">Create collector account<span data-icon="arrow" aria-hidden="true"></span></button>
+      </form>
+      <p class="access-switch">Already registered? <a href="./login.html">Sign in</a></p>
+    </section>
+  </main>
+  <footer id="colophon" class="colophon"></footer>
+  <div id="signal" class="signal" role="status" aria-atomic="true"></div>
 </body>
 </html>

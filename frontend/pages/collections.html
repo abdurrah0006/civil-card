@@ -1,74 +1,45 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="../image/CC.Logo.png">
-    <title>Collections - Civil Card Collection</title>
-    <link rel="stylesheet" href="../css/global-styles.css">
-    <link rel="stylesheet" href="../css/collections.css">
-    <link rel="stylesheet" href="../css/ani.css">
+  <script src="../demo-api.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111110">
+  <meta name="description" content="CivilCard is an archive of serialized superhero collector slabs.">
+  <title>CivilCard | The Archive</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/core.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <script type="module" src="../js/collections.js"></script>
 </head>
-<body>
-
-    <!-- ===== HEADER ===== -->
-    <nav class="navbar">
-        <div class="nav-left">cc<span>.</span></div>
-        <div class="nav-center">
-            <a href="../index.html">HOME</a>
-            <a href="collections.html">COLLECTIONS</a>
-            <a href="about.html">ABOUT</a>
+<body data-chamber="collections">
+  <a class="jump-content" href="#primary">Skip to content</a>
+  <header id="masthead" class="masthead"></header>
+  <main id="primary">
+    <header class="chamber-heading wrap">
+    <p class="kicker"><span></span>The archive</p>
+    <h1>Choose your artifact.</h1>
+    <p>Browse the CivilCard roster by allegiance, rarity, or power.</p>
+  </header>
+    <section class="wrap archive-panel">
+      <form class="archive-controls" id="archive-filters" aria-label="Filter the archive">
+        <div class="query-row">
+          <label class="query-field"><span class="visually-hidden">Search slabs</span><span data-icon="search" aria-hidden="true"></span><input type="search" name="search" placeholder="Search artifact, character, or serial" maxlength="120"></label>
+          <label class="sort-field"><span>Sort by</span><select name="sort"><option value="">Archive order</option><option value="price-asc">Price low to high</option><option value="price-desc">Price high to low</option><option value="power">Power rating</option></select></label>
         </div>
-        <div class="nav-right">
-            <a href="cart.html">CART</a>
-            <a href="orders.html">ORDER</a>
-            
-            <span class="authSection" id="authSection">
-                <a href="login.html" id="loginBtn" >LOGIN</a>
-                <span class="divider">/</span>
-                <a href="register.html" id="registerBtn" >REGISTER</a>
-            </span>
-
-            <span id="userSection" style="display:none;">
-                <a onclick="logout()">LOGOUT</a>
-                <a id="username"></a>
-            </span>
-        </div>
-    </nav>
-
-    <!---- ===== ALL CARDS COLLECTIONS ===== -->
-    <main class="collection-container">
-        <header class="collection-header">
-            <h1>COLLECTIONS</h1>
-            <p>.SELECT YOUR HEROES. .FORGE YOUR LEGACY.</p>
-        </header>
-
-        <div class="divider-line"></div>
-
-        <section class="filter-bar">
-            <div class="filter-buttons">
-                <button onclick="filterByTeam('')" class="filter-btn active">ALL CARDS</button>
-                <button onclick="filterByTeam('STARK')" class="filter-btn">STARK</button>
-                <button onclick="filterByTeam('CAP')" class="filter-btn">CAP</button>
-                <button onclick="filterByTeam('REVENGERS')" class="filter-btn">REVENGERS</button>
-            </div>
-            <div class="search-container">
-                <input type="text" id="search" placeholder="SEARCH">
-            </div>
-        </section>
-
-        <div class="card-grid" id="products"></div>
-        
-    </main>
-
-    <!-- ===== FOOTER ===== -->
-    <footer class="footer">
-        <div>CIVIL CARD COLLECTION.</div>
-        <div>COPYRIGHT NOT REAL AVENGERS.</div>
-        <div>E-COMMERCE INTERNSHIP PROJECT.</div>
-    </footer>
-
-    <script src="../js/main.js"></script>
-
+        <fieldset class="filter-bank"><legend>Faction</legend><div data-filter="faction"></div></fieldset>
+        <fieldset class="filter-bank"><legend>Rarity</legend><div data-filter="rarity"></div></fieldset>
+        <div class="filter-readout"><p data-results role="status">Loading archive…</p><button class="text-control" type="reset" hidden>Clear <span data-filter-count></span></button></div>
+      </form>
+      <div class="slab-grid archive-grid" data-archive-grid aria-busy="true"></div>
+    </section>
+  </main>
+  <footer id="colophon" class="colophon"></footer>
+  <div id="signal" class="signal" role="status" aria-atomic="true"></div>
 </body>
 </html>

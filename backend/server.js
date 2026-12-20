@@ -1,36 +1,71 @@
-require('dotenv').config();
+
+const path = require('node:path');
+const { mkdirSync } = require('node:fs');
+const { randomBytes } = require('node:crypto');
 const express = require('express');
 const mongoose = require('mongoose');
+const { sqliteStore, mongoStore } = require('./store');
+const { HttpError, errors } = require('./http');
 
-const cors = require("cors");
-const authRoutes = require("./routes/auth");
-const productRoutes = require("./routes/product");
-const path = require("path");
-const orderRoutes = require("./routes/order");
+require('dotenv').config({ path: path.join(__dirname, '.env'), quiet: true });
 
-const app = express();
+const previewOrigins = new Set(process.env.CLIENT_URL ? [process.env.CLIENT_URL] : ['http://127.0.0.1:5500', 'http://localhost:5500', 'http://[::1]:5500']);
 
-// MIDDLEWARE
-app.use(cors({origin:'*', methods:["GET","POST", "PUT", "DELETE"]}));
-app.use(express.json());
+function createApp({ store, jwtSecret }) {
+  const app = express();
+  app.disable('x-powered-by');
+  app.locals.store = store;
+  app.locals.jwtSecret = jwtSecret;
+  app.use((req, res, next) => {
+    res.set('X-Content-Type-Options', 'nosniff');
+    res.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+    next();
+  });
+  app.use('/api', (req, res, next) => {
+    res.vary('Origin');
+    const origin = req.get('Origin');
+    if (!previewOrigins.has(origin)) return next();
+    res.set({
+      'Access-Control-Allow-Origin': origin,
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type, Authorization, Idempotency-Key'
+    });
+    if (req.method === 'OPTIONS') return res.sendStatus(204);
+    next();
+  });
+  app.use(express.json({ limit: '32kb' }));
+  app.get("/api/health", (_req, res) => res.json({status: "ok"}));
+  app.use('/api/auth', require('./routes/auth'));
+  app.use('/api/products', require('./routes/product'));
+  app.use('/api/orders', require('./routes/order'));
+  app.use('/api', (req, res, next) => next(new HttpError(404, 'This API channel could not be found.')));
+  app.use(express.static(path.join(__dirname, '../frontend')));
+  app.use((req, res, next) => next(new HttpError(404, 'This CivilCard page could not be found.')));
+  app.use(errors);
+  return app;
+}
 
-// test route
-app.get("/", (req, res) => {
-  res.send("the Civil Card is running, hehe");
-});
+function start() {
+  if (process.env.NODE_ENV === "production" && (!process.env.MONGO_URI || !process.env.JWT_SECRET)) throw new Error("Configure MONGO_URI and JWT_SECRET before starting the hosted API");
+  const uri = process.env.MONGO_URI;
+  let store;
+  if (uri) {
+    store = mongoStore();
+    const connect = () => mongoose.connect(uri, { serverSelectionTimeoutMS: 2500 }).catch(() => {
+      console.warn('MongoDB unavailable. Serving the bundled archive while the connection retries.');
+      setTimeout(connect, 15_000).unref();
+    });
+    void connect();
+  } else {
+    const dataDir = path.join(__dirname, '.data');
+    const filename = process.env.CIVILCARD_DB ?? path.join(dataDir, 'armory.sqlite');
+    if (!process.env.CIVILCARD_DB) mkdirSync(dataDir, { recursive: true });
+    store = sqliteStore(filename);
+  }
+  const jwtSecret = process.env.JWT_SECRET || store.secret?.() || randomBytes(48).toString('hex');
+  const port = Number(process.env.PORT ?? 5000);
+  return createApp({ store, jwtSecret }).listen(port, () => console.log(`CivilCard listening on port ${port}`));
+}
 
-// DATABASE
-mongoose.connect(process.env.MONGO_URI)
-.then(() => console.log("MongoDB connected for the time"))
-.catch(err => console.log(err));
-
-// SERVER START
-app.listen(5000, () => console.log("Server running , yep it is"));
-
-app.use("/api/auth", authRoutes);
-
-app.use("/api/products", productRoutes);
-
-app.use("/defaults", express.static(path.join(__dirname,"defaults")));
-
-app.use("/api/orders", orderRoutes);
+if (require.main === module) start();
+module.exports = { createApp };

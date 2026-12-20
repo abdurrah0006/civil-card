@@ -1,42 +1,41 @@
-const orders = document.getElementById("orders");
-const token = localStorage.getItem("token");
-const userId = localStorage.getItem("userId");
 
+import { api, session } from './api.js';
+import { mountShell, emptyState, money, escape, icon, artwork } from './ui.js';
+import { pagePath } from './paths.js';
 
-/* ===== ORDER BOX FUNC ===== */
-if (!userId) {
-  orders.innerHTML = "<p class=no-login>Please login</p>";
-} else {
-  fetch(`http://localhost:5000/api/orders/${userId}`)
-    .then(res => res.json())
-    .then(data => {
-      data.forEach(order => {
-  const div = document.createElement("div");
+mountShell();
+const ledger = document.querySelector('[data-manifests]');
+const dates = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 
+function manifest(order) {
   const date = new Date(order.createdAt);
-  const formatted = date.toLocaleString("en-IN", {
-  dateStyle: "medium",
-  timeStyle: "short"
-});
-  
-
-  div.innerHTML = `
-    <div class="order-card">
-      <div class="order-details">
-        <p class="label">ORDER ID:</p>
-        <h3 class="id">${order._id}</h3>
-        <p class="label">DATE PLACED:</p>
-        <h3 class="date">${formatted}</h3>
-      </div>
-      <div class="order-summary">
-        <p class="label">TOTAL:</p>
-        <h3 class="total">${order.totalAmount}DHS</h3>
-        <div class="status">Status: <span>${order.status}</span></div>
-      </div>
-    </div>
-  `;
-
-  orders.appendChild(div);
-});
-});
+  const state = escape(order.status ?? 'Queued');
+  return `<article class="manifest-card">
+    <header class="manifest-head"><div><h3>${escape(order.serial)}</h3>
+      ${Number.isFinite(date.getTime()) ? `<time datetime="${date.toISOString()}">${dates.format(date)}</time>` : ''}</div>
+      <span class="manifest-state flag"><i></i>${state}</span></header>
+    <ul class="manifest-items">${order.items.map(item => {
+      const image = artwork(item.image);
+      return `<li>${image ? `<img src="${image}" alt="" loading="lazy" width="43" height="56">` : `<span class="manifest-noart">${icon('vault')}</span>`}
+        <div><strong>${escape(item.title ?? 'Archived slab')}</strong><small>${escape(item.cardSerial ?? item.productId)}</small>
+          <small>${Number(item.quantity)} × ${item.edition === 'prism' ? 'Prism seal' : 'Archive finish'}${Number.isFinite(item.unitAmount) ? ` · ${money(item.unitAmount)} each` : ''}</small>
+        </div></li>`;
+    }).join('')}</ul>
+    <p class="manifest-totals">Order total <strong>${money(order.totalAmount)}</strong></p></article>`;
 }
+
+async function load() {
+  if (!session()) {
+    ledger.innerHTML = emptyState('Ledger locked', 'Sign in to read your acquisition records.', pagePath('login', '?next=orders'), 'Sign in');
+    return;
+  }
+  try {
+    const orders = await api.orders();
+    ledger.innerHTML = orders.map(manifest).join('') || emptyState('No acquisitions yet', 'Your manifests appear here after you place an order.', pagePath('collections'), 'Browse the archive');
+  } catch (error) {
+    ledger.innerHTML = error.status === 401
+      ? emptyState('Clearance expired', 'Sign in again to read your acquisition records.', pagePath('login', '?next=orders'), 'Sign in again')
+      : emptyState('Ledger unavailable', error.message);
+  }
+}
+void load();

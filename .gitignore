@@ -1,0 +1,13 @@
+
+# Local settings, dependencies and runtime data
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.data/
+*.sqlite*
+*.log
+__pycache__/
+
+.mongo-demo/

@@ -1,25 +1,20 @@
-const express = require("express");
-const Product = require("../models/Product");
 
-const router = express.Router();
+const { Router } = require('express');
+const { getCatalog, findProduct, publicProduct } = require('../catalog');
+const { filterProducts } = require('../../frontend/js/catalog-data.js');
+const { HttpError, send } = require('../http');
 
-// GETTING ALL PRODUCT
-router.get("/", async (req, res) => {
-  const products = await Product.find();
-  res.json(products);
+const router = Router();
+
+router.get('/', async (req, res) => {
+  const products = await getCatalog(req.app.locals.store);
+  send(res, filterProducts(products, req.query).map(publicProduct), 'Archive records loaded.');
 });
 
-// GETTING SINGLE PRODUCT
-router.get("/:id", async (req, res) => {
-  const product = await Product.findById(req.params.id);
-  res.json(product);
-});
-
-// ADDING PRODUCT, TEST
-router.post("/", async (req, res) => {
-  const product = new Product(req.body);
-  await product.save();
-  res.json(product);
+router.get('/:id', async (req, res) => {
+  const product = findProduct(await getCatalog(req.app.locals.store), req.params.id);
+  if (!product) throw new HttpError(404, 'No slab matches that archive reference.');
+  send(res, publicProduct(product), 'Slab record loaded.');
 });
 
 module.exports = router;

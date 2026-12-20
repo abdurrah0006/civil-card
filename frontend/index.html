@@ -1,150 +1,75 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="./image/CC.Logo.png">
-    <title>Home - Civil Card Collection</title>
-    <link rel="stylesheet" href="./css/hero.css">
-    <link rel="stylesheet" href="./css/global-styles.css">
-    <link rel="stylesheet" href="./css/styles.css">
-    <link rel="stylesheet" href="./css/ani.css">
+  <script src="./demo-api.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111110">
+  <meta name="description" content="CivilCard is an archive of serialized superhero collector slabs.">
+  <title>CivilCard</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/core.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script type="module" src="./js/home.js"></script>
 </head>
-<body>
-
-    <!-- ===== HEADER ===== -->
-    <nav class="navbar">
-        <div class="nav-left">cc<span>.</span></div>
-        <div class="nav-center">
-            <a href="index.html">HOME</a>
-            <a href="./pages/collections.html">COLLECTIONS</a>
-            <a href="./pages/about.html">ABOUT</a>
+<body data-chamber="home">
+  <a class="jump-content" href="#primary">Skip to content</a>
+  <header id="masthead" class="masthead"></header>
+  <main id="primary">
+    <section class="entrance">
+      <div class="wrap entrance-shell">
+        <div class="manifesto">
+          <p class="kicker"><span></span>Opening series</p>
+          <h1>Power<br><em>under glass.</em></h1>
+          <p class="manifesto-copy">Collect the split that changed everything. Seventeen superhero artifacts, pressed into serialized titanium slabs.</p>
+          <div class="action-line">
+            <a class="action action-primary" href="./pages/collections.html">Explore the archive <span data-icon="arrow" aria-hidden="true"></span></a>
+            <a class="action action-quiet" href="#factions">Find your faction <span data-icon="down" aria-hidden="true"></span></a>
+          </div>
         </div>
-        <div class="nav-right">
-            <a href="./pages/cart.html">CART</a>
-            <a href="./pages/orders.html">ORDER</a>
-            
-            <span class="authSection" id="authSection">
-                <a href="./pages/login.html" id="loginBtn" >LOGIN</a>
-                <span class="divider">/</span>
-                <a href="./pages/register.html" id="registerBtn" >REGISTER</a>
-            </span>
-
-            <span id="userSection" style="display:none;">
-                <a onclick="logoutMain()">LOGOUT</a>
-                <a id="username"></a>
-            </span>
-        </div>
-    </nav>
-
-    <!-- ===== HOME CONTAINER ===== -->
-    <main class="home-container">
-
-        <!-- ===== CAROUSEL ===== -->
-        <section class="hero-carousel">
-            <div class="carousel-title">
-                <h1>THE <span class="civil">CIVIL</span> SERIES</h1>
-                <p>DIGITAL DATA CARDS • BATCH 2026 EXCLUSIVE</p>
-            </div>
-
-            <div class="carousel-container">
-                <button onclick="rotate(-1)" class="carousel-btn prev-btn">PREV</button>
-                
-                <div id="cardStage" class="card-stage">
-                    <p >ACCESSING DATABASE...</p>
-                </div>
-
-                <button onclick="rotate(1)" class="carousel-btn next-btn">NEXT</button>
-            </div>
-
-            <div class="view-more-area">
-                <button class="view-more-btn" onclick="goTocollections()">Explore All</button>
-            </div>
-        </section>
-
-        <div class="section-divider"></div>
-        
-        <!-- ===== FACTION ===== -->
-        <section class="section faction-section">
-
-            <h2 class="section-title">CHOOSE YOU <span>FACTION</span></h2>
-            <p class="section-subtitle">SELECT YOUR HEROES. FORGE YOUR LEGACY</p>
-
-            <div class="divider-line"></div>
-            
-            <div class="faction-grid">
-                <div class="faction-card stark" onclick="filterByFaction('Stark')">
-                    <img src="./image/stark.jpg" alt="Faction Name" class="faction-img">
-            
-                    <div class="faction-overlay">
-                        <h3 class="faction-name">STARK</h3>
-                        <p class="faction-description">THE ACCOUNTABLE.</p>
-                    </div>
-                </div>
-                <div class="faction-card steve" onclick="filterByFaction('Steve')">
-                     <img src="./image/steve.png" alt="Faction Name" class="faction-img">
-            
-                    <div class="faction-overlay">
-                        <h3 class="faction-name">STEVE</h3>
-                        <p class="faction-description">THE DEFIANT.</p>
-                    </div>
-                </div>
-                <div class="faction-card thor" onclick="filterByFaction('Thor')">
-                     <img src="./image/thor.jpg" alt="Faction Name" class="faction-img">
-            
-                    <div class="faction-overlay">
-                        <h3 class="faction-name">THOR</h3>
-                        <p class="faction-description">THE REVENGERS.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="section-divider"></div>
-
-        <!-- ===== CARDS ===== -->
-        <section class="section selling-section">
-            <h2 class="section-title">TOP <span>SELLING</span></h2>
-            <p class="section-subtitle">CHOOSE THE BEST CARDS ON COLLECTION</p>
-
-            <div class="divider-line"></div>
-
-            <div class="card-grid" id="products"></div>
-
-            <button onclick= "goTocollections()" class="view-more">VIEW MORE</button>
-            
-        </section>
-
-        <div class="section-divider"></div>
-
-        <!-- ===== CHOOSE US ===== -->
-        <section class="section choose-us">
-            <h2 class="section-title">THE <span> CIVIL</span> PROJECT</h2>
-            <p class="section-subtitle"> THE PROJECT THAT LAYED THE FOUNDATION</p>
-            
-            <div class="divider-line"></div>
-
-            <div class="feature-box">
-                <div class="feature-img">
-                    <img src="./image/poster.jpg" alt="image">
-                </div>
-                <div class="feature-text">
-                    <p></p>The Civil Card project is a high-fidelity digital terminal designed to bridge the gap between cinematic storytelling and modern e-commerce. Built with a focus on "pixel-perfect" UI/UX, the platform serves as an immersive archive for premium Marvel collectibles, themed around the iconic conflict of the Sokovia Accords. By utilizing a high-contrast, "Classified" aesthetic and a custom rank-based asset system (SSS to S), the project transforms a standard collectionsping experience into a tactical mission where collectors can browse hero artifacts, manage their personal inventory, and track secure logistics through a tech-heavy, professional interface.</p>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- ===== FOOTER ===== -->
-    <footer class="footer">
-        <div>CIVIL CARD COLLECTION.</div>
-        <div>COPYRIGHT NOT REAL AVENGERS.</div>
-        <div>E-COMMERCE INTERNSHIP PROJECT.</div>
-    </footer>
-
-    
-    <script src="./js/main.js"></script>
-
+        <figure class="spectral-display" aria-label="Interactive collector slab for The Last Reactor" data-hero-stage>
+          <div class="orbital" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span class="display-pin pin-north" aria-hidden="true"></span><span class="display-pin pin-south" aria-hidden="true"></span>
+          <div class="display-reference mono"><span>SPECIMEN</span><strong>CC-001</strong></div>
+          <div class="stand-in" data-stage-fallback aria-hidden="true">
+            <span>CC-001 / MK-LXXXV</span><img src="./image/cards/Ironman.webp" alt=""><b>THE LAST REACTOR</b>
+          </div>
+          <figcaption class="display-caption mono"><span class="flag"><i></i> OMEGA ISSUE</span><a href="./pages/product-single.html?id=iron-man">Inspect slab <span data-icon="diagonal" aria-hidden="true"></span></a></figcaption>
+        </figure>
+      </div>
+      <dl class="wrap instrument-bar" aria-label="Archive telemetry">
+        <div><dt>Slabs in archive</dt><dd data-telemetry="slabs">17</dd></div>
+        <div><dt>Active factions</dt><dd data-telemetry="factions">04</dd></div>
+        <div><dt>Highest rarity</dt><dd>Omega</dd></div>
+        <div class="system-readout"><dt>Archive feed</dt><dd class="flag" data-telemetry="status"><i></i> Connecting</dd></div>
+      </dl>
+    </section>
+    <section id="factions" class="wrap gallery-spread">
+      <header class="spread-heading"><div><p class="kicker"><span></span>Faction portals</p><h2>Pick a side.</h2></div><p>Follow a faction from the first split to the edge of the known universe.</p></header>
+      <div class="alliance-grid" data-faction-grid></div>
+    </section>
+    <div class="kinetic-band" aria-hidden="true"><div data-marquee>STARK PROTOCOL <b>✦</b> ROGERS VANGUARD <b>✦</b> COSMIC NEXUS <b>✦</b> MYSTIC ORDER <b>✦</b> STARK PROTOCOL <b>✦</b> ROGERS VANGUARD <b>✦</b></div></div>
+    <section class="wrap gallery-spread">
+      <header class="spread-heading"><div><p class="kicker"><span></span>Current rotation</p><h2>Vault drops.</h2></div><a class="action action-quiet" href="./pages/collections.html">View all slabs <span data-icon="arrow" aria-hidden="true"></span></a></header>
+      <div class="slab-grid" data-drops aria-live="polite"><p class="quiet-copy">Retrieving the current rotation…</p></div>
+    </section>
+    <section class="wrap material-feature">
+      <div class="material-image" aria-hidden="true"><div class="orbital"></div><div class="engineering-plate"><span>CC / SEAL</span><span data-icon="shield"></span><span>TITANIUM SHELL</span></div></div>
+      <div class="material-copy"><p class="kicker"><span></span>Slab engineering</p><h2>Proof in<br>the details.</h2><p>A titanium perimeter protects the print. The serial on the reverse pairs with a micro-etched foil seal, so every slab carries its own authentication record.</p><a class="action action-quiet" href="./pages/about.html">Tour the foundry <span data-icon="arrow" aria-hidden="true"></span></a></div>
+    </section>
+    <section class="wrap dispatch-band" id="dispatch">
+      <div><p class="kicker"><span></span>Collector dispatch</p><h2>Catch the next drop.</h2><p>Join the list for release windows and new archive issues.</p></div>
+      <form id="dispatch-form"><label for="dispatch-address">Email address</label><div class="dispatch-input"><input id="dispatch-address" name="email" type="email" autocomplete="email" maxlength="254" placeholder="collector@example.com" required><button class="action action-primary" type="submit">Join the list <span data-icon="arrow" aria-hidden="true"></span></button></div><p class="form-note" data-feedback role="status"></p></form>
+    </section>
+  </main>
+  <footer id="colophon" class="colophon"></footer>
+  <div id="signal" class="signal" role="status" aria-atomic="true"></div>
 </body>
 </html>

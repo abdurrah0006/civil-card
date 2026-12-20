@@ -1,53 +1,34 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="../image/CC.Logo.png">
-    <title></title>
-    <link rel="stylesheet" href="../css/ani.css">
-    <link rel="stylesheet" href="../css/global-styles.css">
-    <link rel="stylesheet" href="../css/product-single.css">
+  <script src="../demo-api.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111110">
+  <meta name="description" content="CivilCard is an archive of serialized superhero collector slabs.">
+  <title>CivilCard | Slab Telemetry</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/core.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <script type="module" src="../js/product.js"></script>
 </head>
-<body>
-
-    <!-- ===== HEADER ===== -->
-    <nav class="navbar">
-        <div class="nav-left">cc<span>.</span></div>
-        <div class="nav-center">
-            <a href="../index.html">HOME</a>
-            <a href="collections.html">COLLECTIONS</a>
-            <a href="about.html">ABOUT</a>
-        </div>
-        <div class="nav-right">
-            <a href="cart.html">CART</a>
-            <a href="orders.html">ORDER</a>
-            
-            <span class="authSection" id="authSection">
-                <a href="login.html" id="loginBtn" >LOGIN</a>
-                <span class="divider">/</span>
-                <a href="register.html" id="registerBtn" >REGISTER</a>
-            </span>
-
-            <span id="userSection" style="display:none;">
-                <a onclick="logout()">LOGOUT</a>
-                <a id="username"></a>
-            </span>
-        </div>
-    </nav>
-
-    <!-- ===== MAIN--PRODUCTS ===== -->
-    <main class="content-container">
-        <div id="product"></div>
-    </main>
-
-    <!-- ===== FOOTER ===== -->
-     <footer class="footer">
-        <div>CIVIL CARD COLLECTION.</div>
-        <div>COPYRIGHT NOT REAL AVENGERS.</div>
-        <div>E-COMMERCE INTERNSHIP PROJECT.</div>
-    </footer>
-
-    <script src="../js/main.js"></script>
+<body data-chamber="product">
+  <a class="jump-content" href="#primary">Skip to content</a>
+  <header id="masthead" class="masthead"></header>
+  <main id="primary" class="wrap product-shell">
+    <nav class="pathline" aria-label="Breadcrumb"><a href="./collections.html"><span data-icon="left" aria-hidden="true"></span> The archive</a><span data-path>Slab telemetry</span></nav>
+    <section class="inspection-grid" data-product aria-live="polite"><p class="quiet-copy">Reading slab telemetry…</p></section>
+    <section class="related-zone" data-related hidden>
+      <header class="spread-heading"><div><p class="kicker"><span></span>In the same orbit</p><h2>Related artifacts.</h2></div><div class="rail-controls"><button type="button" class="icon-control" data-slide="-1" aria-label="Previous artifacts"><span data-icon="left" aria-hidden="true"></span></button><button type="button" class="icon-control" data-slide="1" aria-label="Next artifacts"><span data-icon="arrow" aria-hidden="true"></span></button></div></header>
+      <div class="artifact-rail" tabindex="0" aria-label="Related artifacts"></div>
+    </section>
+  </main>
+  <footer id="colophon" class="colophon"></footer>
+  <div id="signal" class="signal" role="status" aria-atomic="true"></div>
 </body>
 </html>

@@ -1,21 +1,15 @@
-const jwt = require("jsonwebtoken");
 
-module.exports = function (req, res, next) {
+const jwt = require('jsonwebtoken');
+const { HttpError } = require('../http');
+
+module.exports = function authenticate(req, res, next) {
+  const token = /^Bearer\s+(\S+)$/i.exec(req.get('Authorization') ?? '')?.[1];
   try {
-    const token = req.header("Authorization");
-
-    if (!token) {
-      return res.status(401).json({ message: "No token, access denied" });
-    }
-
-    const actualToken = token.split(" ")[1];
-
-    const decoded = jwt.verify(actualToken, process.env.JWT_SECRET);
-
-    req.user = decoded; // contains user id
-
-    next();
-  } catch (err) {
-    res.status(401).json({ message: "Invalid token" });
+    const claims = jwt.verify(token ?? '', req.app.locals.jwtSecret, { algorithms: ['HS256'] });
+    if (typeof claims.id !== 'string') throw new Error('Missing subject');
+    req.userId = claims.id;
+  } catch {
+    return next(new HttpError(401, 'Sign in to access your collector account.'));
   }
+  next();
 };
