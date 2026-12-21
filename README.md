@@ -56,7 +56,17 @@ GitHub Actions builds the frontend with the public `API_ORIGIN` repository varia
 
 Render’s free service sleeps after 15 minutes without traffic. Allow about a minute for the first request. The frontend shows a connection message with a retry option.
 
-The hosted portfolio demo uses a temporary MongoDB instance. Use fictional data only. Records and local uploads can disappear when the service sleeps, restarts or redeploys. For persistent records configure MONGO_URI and a unique JWT_SECRET, use npm start and provide external storage for uploads. The render.yaml blueprint describes this persistent-database option.
+## Database storage
+
+The API reports its storage mode at [the health endpoint](https://civil-card-api.onrender.com/api/health). A 503 means the database connection is unavailable. Use fictional data only. Local file uploads can be lost when Render restarts.
+
+For the hosted Atlas setup, save these backend environment variables in Render. Keep credentials out of Git and the Pages build.
+
+- Set `DEMO_DATABASE` to `atlas`.
+- Set `MONGO_URI` to the Atlas SRV connection string with `/portfolio_civil_card` before the query string. Grant the service user `readWrite` on that database only.
+- Set `JWT_SECRET` to a unique, stable random secret.
+
+The existing Render command `npm run demo` connects directly to the configured database. With Atlas selected, missing or mismatched settings stop startup. In `persistent` mode, records survive service sleep and redeploys. Temporary mode requires `DEMO_DATABASE=temporary` with no URI and discards its records on restart. Switching modes starts with the contents of the destination database. It does not copy the temporary demo records.
 
 ## Implementation notes
 

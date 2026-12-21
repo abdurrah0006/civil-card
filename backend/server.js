@@ -34,7 +34,13 @@ function createApp({ store, jwtSecret }) {
     next();
   });
   app.use(express.json({ limit: '32kb' }));
-  app.get("/api/health", (_req, res) => res.json({status: "ok"}));
+  app.get("/api/health", (_req, res) => {
+    const storage = process.env.MONGO_URI ? (process.env.STORAGE_MODE || "persistent") : "sqlite";
+    const ready = storage === "sqlite" || mongoose.connection.readyState === 1;
+    res.set("Cache-Control", "no-store");
+    if (!ready) return res.status(503).json({ status: "unavailable", storage });
+    res.json({ status: "ok", storage });
+  });
   app.use('/api/auth', require('./routes/auth'));
   app.use('/api/products', require('./routes/product'));
   app.use('/api/orders', require('./routes/order'));
@@ -51,7 +57,7 @@ function start() {
   let store;
   if (uri) {
     store = mongoStore();
-    const connect = () => mongoose.connect(uri, { serverSelectionTimeoutMS: 2500 }).catch(() => {
+    const connect = () => mongoose.connect(uri, { maxPoolSize: 5, minPoolSize: 0, maxIdleTimeMS: 60000, serverSelectionTimeoutMS: 10000 }).catch(() => {
       console.warn('MongoDB unavailable. Serving the bundled archive while the connection retries.');
       setTimeout(connect, 15_000).unref();
     });

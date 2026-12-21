@@ -34,7 +34,12 @@
       try {
         const res = await fetch(endpoint + '/api/health', {signal:AbortSignal.timeout(85000),cache:'no-store'});
         if (!res.ok) throw Error('Server unavailable');
-        text.textContent = 'Demo only. Use fictional data. Records reset on restart.';
+        const { storage } = await res.json();
+        window.demoStorage = storage;
+        window.dispatchEvent(new Event('demo-storage'));
+        text.textContent = storage === 'persistent'
+          ? 'Demo only. Use fictional data. Records are saved across restarts.'
+          : 'Demo only. Use fictional data. Records reset on restart.';
         setTimeout(() => note.remove(), 9000);
       } catch {
         text.textContent = 'The demo server could not start. ';
