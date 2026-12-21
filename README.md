@@ -8,6 +8,8 @@ Originally developed as part of my CodeAlpha internship.
 
 ![CivilCard preview](screenshots/cover.webp)
 
+![Card artwork, finishes and prices in the CivilCard catalogue](screenshots/view-1.webp)
+
 ## What it does
 
 The catalogue filters the collection and opens each card in a 3D display. The cart shows quantities and a server-calculated quote before an order is placed.
